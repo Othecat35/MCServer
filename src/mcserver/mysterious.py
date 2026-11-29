@@ -45,7 +45,10 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "No features were harmed while I'm refactoring.",
         "Hi Othecat35! You've successfully authenticated, but Modrinth does not provide shell access.",
         "Hi {username}! You've successfully authenticated, but Modrinth does not provide shell access.",
-        "{username} is not in the sudoers file. This incident has been reported to the administrator."
+        "{username} is not in the sudoers file. This incident has been reported to the administrator.",
+        "There's no easter egg here.",
+        "... init && mcserver start",
+        "This MCServer does not have Super Cow Powers.",
     ]
 
     message: str = random.choice(messages)
