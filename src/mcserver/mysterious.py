@@ -41,6 +41,11 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "This server is powered by hopes and prayers.",
         "Chrome ate all of your RAM before the Minecraft server does.",
         "You're communicating like it was in 1960s",
+        "Somewhere, a duck is judging your code.",
+        "No features were harmed while I'm refactoring.",
+        "Hi Othecat35! You've successfully authenticated, but Modrinth does not provide shell access.",
+        "Hi {username}! You've successfully authenticated, but Modrinth does not provide shell access.",
+        "{username} is not in the sudoers file. This incident has been reported to the administrator."
     ]
 
     message: str = random.choice(messages)
