@@ -1,3 +1,9 @@
+# yes this file is not supposed to be here, but idc
+# still experimenting with this file, not sure when
+# I can actually use it. But whatever, it still is
+# experimental
+
+
 import socket
 import struct
 import collections
