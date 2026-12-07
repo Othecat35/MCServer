@@ -47,14 +47,14 @@ last_status: str = ""
 
 default_configs = {
     "launcher": {
-        "format_version": 2,
+        "format_version": 3,
         "config_data": {
             "ram": {
                 "_comment": "Memory size in MebiByte (MiB)",
                 "min": 512,
                 "max": 2_048,
             },
-            "java_executable": "/usr/bin/env java",
+            "java_path": "/usr/bin/env java",
             "jarfile": "Server.jar",
             "is_nogui": True,
         },

@@ -407,3 +407,7 @@ if not str(target).startswith(str(dest_dir.resolve()) + os.sep):
 
 
 I likely not gonna use AI as much because I finally found a reason not to
+
+ah yes, for add_project. what if we have a "data structure" that we populate with either project record or from project version and project infornation from modrinth? so a data structure to contain essential data in one place
+for add_project, to satisfy someone, just wrap the path in Path().name and then project_directory / project_file_name
+it, yea idk that's much better
