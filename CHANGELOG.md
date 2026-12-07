@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.9.3] - 2026-12-07
+
+### Changed
+
+- Renamed configuration key 'java_executable' to 'java_path' for consistency
+
 ## [4.9.2] - 2026-12-02
 
 ### Added
@@ -345,7 +351,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Better mod conflict error
 - Faster mod resolving
 
-[unreleased]: https://github.com/Othecat35/MCServer/compare/v4.9.2...HEAD
+[unreleased]: https://github.com/Othecat35/MCServer/compare/v4.9.3...HEAD
+[4.9.3]: https://github.com/Othecat35/MCServer/compare/v4.9.2...v4.9.3
 [4.9.2]: https://github.com/Othecat35/MCServer/compare/v4.9.1...v4.9.2
 [4.9.1]: https://github.com/Othecat35/MCServer/compare/v4.9.0...v4.9.1
 [4.9.0]: https://github.com/Othecat35/MCServer/compare/v4.8.1...v4.9.0
