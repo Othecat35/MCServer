@@ -18,6 +18,8 @@ $CACHE means $XDG_CACHE_HOME or $HOME/.cache
 - Added 'is_nogui': with value true
 [2] - 2026-11-28
 - Added 'jar_executable' with value "/usr/bin/env java"
+[3] - 2026-12-07
+- Renamed 'java_executable' to 'java_path'
 
 .mcserver/configs/modrinth.json:
 [1] - ?
