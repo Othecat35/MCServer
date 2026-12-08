@@ -292,8 +292,7 @@ I definitely broke my promise. (oops)
   Q -- Yes --> R[It's perf]
 
   Q -- No --> S[It's refactor]
-
-- commit convention reference: https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13
+- its not by me: commit convention reference: https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13
 - or more "official" looking: https://www.conventionalcommits.org/en/v1.0.0/
 
 Othecat35's Development Setup (For anyone if wondering):
@@ -301,6 +300,7 @@ Othecat35's Development Setup (For anyone if wondering):
   - Extensions:
     Pyright
     Python
+  - ruff
 
 that's all lol
 
@@ -331,6 +331,8 @@ the mapping table (as for 2026-09-05, basically the time I wrote this):
 | client_or_server              | optional      | optional      |
 | client_or_server_prefers_both | recommended   | recommended   |
 | unknown                       | unknown       | unknown       |
+
+never used it anyway, I already adapted
 
 todo: move src/mcserver/server to src/mcserver/minecraft/server
 because it make more sense I think
@@ -414,6 +416,7 @@ if not str(target).startswith(str(dest_dir.resolve()) + os.sep):
 
 
 I likely not gonna use AI as much because I finally found a reason not to
+^^^ liar
 
 ah yes, for add_project. what if we have a "data structure" that we populate with either project record or from project version and project infornation from modrinth? so a data structure to contain essential data in one place
 for add_project, to satisfy someone, just wrap the path in Path().name and then project_directory / project_file_name
