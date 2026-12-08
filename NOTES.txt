@@ -411,3 +411,11 @@ I likely not gonna use AI as much because I finally found a reason not to
 ah yes, for add_project. what if we have a "data structure" that we populate with either project record or from project version and project infornation from modrinth? so a data structure to contain essential data in one place
 for add_project, to satisfy someone, just wrap the path in Path().name and then project_directory / project_file_name
 it, yea idk that's much better
+
+about backup even though I won't implement it right away:
+- You can get a reminder to backup when you going to start the server
+- the reminder is either a prompt to backup first or just a message getting printed
+- The reminder happens after the time where the last backup is older than what is set on the config
+- Hopefully Python have compression to store the backup
+- You can define what is included and what are getting excluded (I think)
+- Yea
