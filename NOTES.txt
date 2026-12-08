@@ -1,5 +1,10 @@
 Pls don't feed my creation to AI ;>
 
+Disclaimer: You won't find coherrent sentences here, nor coherrent structures.
+            What you would find is just ideas captured in raw form.
+            Why it have to be like this? I don't know, it is what is is.
+
+            That's my warning before you read the rest of this file.
 
 A file where I dumped ideas for this project.
 
@@ -419,3 +424,7 @@ about backup even though I won't implement it right away:
 - Hopefully Python have compression to store the backup
 - You can define what is included and what are getting excluded (I think)
 - Yea
+
+reminder for later:
+- add config about java args and server/jarfile args
+- add some of init's options to start, like search. serve as override
