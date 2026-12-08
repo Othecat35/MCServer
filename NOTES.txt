@@ -47,7 +47,9 @@ The "v" Version Prefix:
   - Changelog header
   - (Basically everything that is internal about the project)
 
-Changelog Structure (Examples): ---
+Changelog Structure (Examples):
+
+---
 
 # Changelog
 
@@ -76,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Command `A` now print `Hello, world!`
 
-### Deprecating
+### Deprecated
 
 - Removing command `C`
 
@@ -92,14 +94,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fix auth bug
 
-## [0.0.0] - 2026-06-08
+## [0.1.0] - 2026-06-08
 
-### Changed
+### Added
 
-- This example
+- This keepachangelog example
 
-[unreleased]: https://github.com/<username/<repo>/compare/<latest_tag>...HEAD
-[<semvar>]: https://github.com/<username>/<repo>/compare/<prev_tag>...<tag>
+[unreleased]: https://github.com/<username>/<repo>/compare/<latest_tag>...HEAD
+[<semver>]: https://github.com/<username>/<repo>/compare/<prev_tag>...<tag>
 [0.1.0]: https://github.com/<username>/<repo>/releases/tag/v0.1.0
 
 ---
