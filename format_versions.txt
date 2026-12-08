@@ -20,6 +20,11 @@ $CACHE means $XDG_CACHE_HOME or $HOME/.cache
 - Added 'jar_executable' with value "/usr/bin/env java"
 [3] - 2026-12-07
 - Renamed 'java_executable' to 'java_path'
+[4] - 2026-12-08
+- Removed default value of 'java_path'
+- Added 'command_args' with type object
+- Added 'command_args.java' with type list containing strings
+- Added 'command_args.jarfile' with type array containing string
 
 .mcserver/configs/modrinth.json:
 [1] - ?
