@@ -218,6 +218,20 @@ init_command.add_argument(
 )
 
 init_command.add_argument(
+    "--java-args",
+    type=str,
+    help="String of arguments for the java, must use '=' as separator",
+    metavar="Args",
+)
+
+init_command.add_argument(
+    "--server-args",
+    type=str,
+    help="String of arguments for the server, must use '=' as separator.",
+    metavar="Args",
+)
+
+init_command.add_argument(
     "--java-path",
     type=str,
     metavar="Path",

@@ -1,5 +1,6 @@
 import copy
 import logging
+import shlex
 import shutil
 from argparse import Namespace
 from pathlib import Path
@@ -8,7 +9,7 @@ from .. import __version__, config, paths, shared, state
 from ..metadata import set_metadata
 from ..modrinth.shared import SearchSortIndex
 
-logger = logging.getLogger(__name__)
+logger: logging.Logger = logging.getLogger(__name__)
 
 
 def initialize_server(args: Namespace) -> int:
@@ -21,11 +22,22 @@ def initialize_server(args: Namespace) -> int:
     loader_version: str | None = args.loader_version
 
     java_path: str | None = args.java_path
+    java_args: str | None = args.java_args
+    server_args: str | None = args.server_args
+
     min_ram: int = args.min_ram
     max_ram: int = args.max_ram
 
     search_limit: int = args.search_limit
     sort_index: SearchSortIndex = args.sort_index
+
+    parsed_java_args: list[str] = []
+    if java_args is not None:
+        parsed_java_args = shlex.split(java_args or "")
+
+    parsed_server_args: list[str] = []
+    if server_args is not None:
+        parsed_server_args = shlex.split(server_args or "")
 
     # Validation
     if java_path is None:
@@ -149,6 +161,10 @@ def initialize_server(args: Namespace) -> int:
                 config_override = {
                     "java_path": str(java_executable),
                     "ram": {"min": min_ram, "max": max_ram},
+                    "command_args": {
+                        "java": parsed_java_args,
+                        "jarfile": parsed_server_args
+                    }
                 }
 
             case "modrinth":

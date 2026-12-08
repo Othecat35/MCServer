@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `--java-args` to `init` command for specifying options for the JVM
+- `--server-args` to `init` command for specifying options for the server JAR
+
 ## [4.9.3] - 2026-12-07
 
 ### Changed
