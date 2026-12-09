@@ -7,10 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.10.0] - 2026-12-09
+
 ### Added
 
 - `--java-args` to `init` command for specifying options for the JVM
 - `--server-args` to `init` command for specifying options for the server JAR
+
+### Fixed
+
+- Added handler for config launcher if it is does not have the new options
 
 ## [4.9.3] - 2026-12-07
 
@@ -356,7 +362,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Better mod conflict error
 - Faster mod resolving
 
-[unreleased]: https://github.com/Othecat35/MCServer/compare/v4.9.3...HEAD
+[unreleased]: https://github.com/Othecat35/MCServer/compare/v4.10.0...HEAD
+[4.10.0]: https://github.com/Othecat35/MCServer/compare/v4.9.3...v4.10.0
 [4.9.3]: https://github.com/Othecat35/MCServer/compare/v4.9.2...v4.9.3
 [4.9.2]: https://github.com/Othecat35/MCServer/compare/v4.9.1...v4.9.2
 [4.9.1]: https://github.com/Othecat35/MCServer/compare/v4.9.0...v4.9.1
