@@ -2,6 +2,7 @@ import logging
 from argparse import Namespace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, NotRequired, TypedDict
 
 from .. import config, modrinth, networking, paths, resolver, shared
 from ..modrinth import project_records, slug_index
@@ -9,6 +10,8 @@ from ..modrinth.project_records import ProjectRecordData, ProjectRecordPayload
 from ..modrinth.typings import (
     Dependency,
     DependencyType,
+    Environment,
+    File,
     ProjectInformation,
     ProjectVersion,
     VersionDependency,
@@ -35,6 +38,67 @@ class GetDependenciesError(Exception):
 
 class ResolverTranslationError(Exception):
     pass
+
+# Common dominator of project record, project version, and project information.
+class ProjectInformationData(TypedDict):
+    project_name: NotRequired[str | None]
+    project_slug: NotRequired[str | None]
+
+    version_id: NotRequired[str | None]
+    version_environment: NotRequired[Environment | None]
+    file: NotRequired[File]
+
+    added_time: NotRequired[str | None]  # probably ISO-8601
+    discovered_time: NotRequired[str]  # probably ISO-8601
+    updated_time: NotRequired[str | None]  # probably ISO-8601
+
+    # Relationships
+    is_manual: NotRequired[bool]
+    highest_type: NotRequired[DependencyType | None]
+    dependencies: NotRequired[list[Dependency]]
+    dependents: NotRequired[list[Dependency]]
+
+project_information_data: dict[str, ProjectInformationData] = {}
+def update_project_information(project_id: str, project_data: Any) -> None:
+    project_information: ProjectInformationData = {}
+
+    if "project_name" in project_data:
+        project_information["project_name"] = project_data["name"]
+    
+    if "project_slug" in project_data:
+        project_information["project_slug"] = project_data["project_slug"]
+
+    if "version_id" in project_data:
+        project_information["version_id"] = project_data["version_id"]
+
+    if "version_environment" in project_data:
+        project_information["version_environment"] = project_data["version_environment"]
+
+    if "file" in project_data:
+        project_information["file"] = project_data["file"]
+
+    if "added_time" in project_data:
+        project_information["added_time"] = project_data["added_time"]
+
+    if "discovered_time" in project_data:
+        project_information["discovered_time"] = project_data["discovered_time"]
+
+    if "updated_time" in project_data:
+        project_information["updated_time"] = project_data["updated_time"]
+
+    if "is_manual" in project_data:
+        project_information["is_manual"] = project_data["is_manual"]
+
+    if "highest_type" in project_data:
+        project_information["highest_type"] = project_data["highest_type"]
+
+    if "dependencies" in project_data:
+        project_information["dependencies"] = project_data["dependencies"]
+
+    if "dependents" in project_data:
+        project_information["dependents"] = project_data["dependents"]
+
+    project_information_data[project_id] = project_information
 
 
 def version_dependencies_to_dependencies(
@@ -105,7 +169,6 @@ def add_projects(args: Namespace) -> int:
         return 1
 
     project_ids: list[str] = []
-    version_cache: dict[str, ProjectVersion] = {}
     for project in projects:
         if slug_index.is_slug_indexed(project):
             project_id: str = slug_index.slug_to_id(project)
@@ -127,61 +190,33 @@ def add_projects(args: Namespace) -> int:
 
         project_version = versions[0]
         project_id: str = project_version["project_id"]
-        version_cache[project_id] = project_version
+        update_project_information(project_id, project_version)
         project_ids.append(project_id)
 
-    record_cache: dict[str, ProjectRecordData] = {}
+    def get_dependencies(project_id: str) -> dict[str, int]:
+        project_information = project_information_data[project_id]
 
-    def get_project_dependencies(project_id: str) -> list[Dependency]:
+        project_dependencies: list[Dependency] | None = project_information.get("dependencies")
+        if project_dependencies is not None:
+            return human_to_resolver(project_dependencies)
+
         if project_records.record_exists(project_id):
             project_record: ProjectRecordData = project_records.read_record(project_id)
-            record_cache[project_id] = project_record
+            update_project_information(project_id, project_record)
 
-            project_dependencies: list[modrinth.Dependency] = project_record[
-                "dependencies"
-            ]
-            return project_dependencies
+        project_version_id: str | None = project_information.get("version_id")
+        if project_version_id is None:
+            project_versions: list[ProjectVersion] = modrinth.get_project_versions(project_id, loader_name, game_version, include_changelog=False)
+            if len(project_versions) == 0:
+                raise GetDependenciesError(f"Project ID '{project_id}' had no version for Minecraft {game_version}, '{loader_name.capitalize()}'")
+            project_version: ProjectVersion = project_versions[0]
+            update_project_information(project_id, project_version)
 
-        versions: list[modrinth.ProjectVersion] = modrinth.get_project_versions(
-            project_id, loader_name, game_version, include_changelog=False
-        )
-        if len(versions) == 0:
-            raise GetDependenciesError(
-                f"Project has no version for '{loader_name.capitalize()}' '{game_version}'"
-            )
+        project_dependencies: list[Dependency] | None = project_information.get("dependencies")
+        if project_dependencies is None:
+            raise GetDependenciesError(f"Can't get dependency information for '{project_id}'")
 
-        version: modrinth.ProjectVersion = versions[0]
-        version_cache[project_id] = version
-        version_dependencies: list[VersionDependency] | None = version.get(
-            "dependencies"
-        )
-        if version_dependencies is None:
-            logger.debug(
-                "Version for '{project_id}' did not have 'dependencies', returning an empty list"
-            )
-            version_dependencies = []
-
-        return version_dependencies_to_dependencies(version_dependencies)
-
-    def get_dependencies(project_id) -> dict[str, int]:
-        dependencies: list[Dependency] | None = None
-        if project_id in version_cache:
-            project_version: ProjectVersion = version_cache[project_id]
-            if "dependencies" in project_version:
-                dependencies: list[Dependency] | None = (
-                    version_dependencies_to_dependencies(
-                        project_version["dependencies"]
-                    )
-                )
-        else:
-            dependencies: list[Dependency] | None = get_project_dependencies(project_id)
-
-        if dependencies is None:
-            raise GetDependenciesError(
-                f"No dependency provider available for {project_id}"
-            )
-
-        return human_to_resolver(dependencies)
+        return human_to_resolver(project_dependencies)
 
     try:
         resolved_projects: list[ProjectData] = resolver.resolver_to_human(

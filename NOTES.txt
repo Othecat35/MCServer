@@ -433,3 +433,5 @@ about backup even though I won't implement it right away:
 reminder for later:
 - add config about java args and server/jarfile args
 - add some of init's options to start, like search. serve as override
+
+--output=json :skull:

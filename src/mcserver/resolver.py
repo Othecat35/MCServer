@@ -222,12 +222,7 @@ def main():
     print(
         json.dumps(
             resolve_dependencies(
-                [
-                    "thdilos-fox-origin-expanded",
-                    "thdilos-fox-origin",
-                    "jade",
-                    "just-enough-resources-jer",
-                ],
+                ["embeddium", "podium"],
                 test_dependencies,
                 required_only,
             ),
