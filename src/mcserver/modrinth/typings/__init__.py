@@ -9,12 +9,12 @@ from .project_information import (
     RequestedProjectStatus,
 )
 from .project_version import (
-    File,
     FileHashes,
     FileType,
     ProjectVersion,
     RequestedVersionStatus,
     VersionDependency,
+    VersionFile,
     VersionStatus,
     VersionType,
 )
@@ -35,7 +35,6 @@ __all__ = [
     "DonationPlatform",
     "Environment",
     "EnvironmentSide",
-    "File",
     "FileHashes",
     "FileType",
     "GalleryImage",
@@ -51,6 +50,7 @@ __all__ = [
     "SearchHit",
     "SearchResult",
     "VersionDependency",
+    "VersionFile",
     "VersionStatus",
     "VersionType",
 ]

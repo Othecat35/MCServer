@@ -8,6 +8,7 @@ type ProjectType = Literal["mod", "modpack", "resourcepack", "shader"]
 class Dependency(TypedDict):
     project_id: NotRequired[str | None]
     """The ID of the project that this version depends on"""
+
     dependency_type: DependencyType
     """The type of dependency that this version has"""
 
