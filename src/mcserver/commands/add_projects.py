@@ -41,13 +41,16 @@ class ResolverTranslationError(Exception):
 
 # Common dominator of project record, project version, and project information.
 class ProjectInformationData(TypedDict):
+    # Information
     project_name: NotRequired[str | None]
     project_slug: NotRequired[str | None]
 
+    # Version
     version_id: NotRequired[str | None]
     version_environment: NotRequired[Environment | None]
-    file: NotRequired[VersionFile]
+    primary_version_file: NotRequired[VersionFile]
 
+    # Time
     added_time: NotRequired[str | None]  # probably ISO-8601
     discovered_time: NotRequired[str]  # probably ISO-8601
     updated_time: NotRequired[str | None]  # probably ISO-8601
@@ -60,42 +63,42 @@ class ProjectInformationData(TypedDict):
 
 project_information_data: dict[str, ProjectInformationData] = {}
 def update_project_information(project_id: str, project_data: Any) -> None:
-    project_information: ProjectInformationData = {}
+    project_information: ProjectInformationData = project_information_data.setdefault(project_id, {})
 
-    if "project_name" in project_data:
-        project_information["project_name"] = project_data["name"]
-    
-    if "project_slug" in project_data:
+    if "project_name" in project_data and "project_name" not in project_information:
+        project_information["project_name"] = project_data["project_name"]
+
+    if "project_slug" in project_data and "" not in project_information:
         project_information["project_slug"] = project_data["project_slug"]
 
-    if "version_id" in project_data:
+    if "version_id" in project_data and "version_id" not in project_information:
         project_information["version_id"] = project_data["version_id"]
 
-    if "version_environment" in project_data:
+    if "version_environment" in project_data and "version_environment" not in project_information:
         project_information["version_environment"] = project_data["version_environment"]
 
-    if "file" in project_data:
-        project_information["file"] = project_data["file"]
+    if "primary_version_file" in project_data and "primary_version_file" not in project_information:
+        project_information["primary_version_file"] = project_data["primary_version_file"]
 
-    if "added_time" in project_data:
+    if "added_time" in project_data and "added_time" not in project_information:
         project_information["added_time"] = project_data["added_time"]
 
-    if "discovered_time" in project_data:
+    if "discovered_time" in project_data and "discovered_time" not in project_information:
         project_information["discovered_time"] = project_data["discovered_time"]
 
-    if "updated_time" in project_data:
+    if "updated_time" in project_data and "updated_time" not in project_information:
         project_information["updated_time"] = project_data["updated_time"]
 
-    if "is_manual" in project_data:
+    if "is_manual" in project_data and "is_manual" not in project_information:
         project_information["is_manual"] = project_data["is_manual"]
 
-    if "highest_type" in project_data:
+    if "highest_type" in project_data and "highest_type" not in project_information:
         project_information["highest_type"] = project_data["highest_type"]
 
-    if "dependencies" in project_data:
+    if "dependencies" in project_data and "dependencies" not in project_information:
         project_information["dependencies"] = project_data["dependencies"]
 
-    if "dependents" in project_data:
+    if "dependents" in project_data and "dependents" not in project_information:
         project_information["dependents"] = project_data["dependents"]
 
     project_information_data[project_id] = project_information
@@ -164,7 +167,7 @@ def add_projects(args: Namespace) -> int:
     project_label, project_directory = shared.get_loader_context(loader_name)
     if project_directory is None:
         logger.error(
-            "Wait 'project_directory' it can't be None! it just to satisfy pyright"
+            "Wait 'project_directory' it can't be None! it just to satisfy pyright, if you actually get this error code... weird."
         )
         return 1
 
@@ -180,7 +183,7 @@ def add_projects(args: Namespace) -> int:
                 project, loader_name, game_version, include_changelog=False
             )
         except modrinth.GetProjectVersionsError:
-            logger.error("Failed to get project versions!")
+            logger.error(f"Failed to get project versions for project {project}!")
             return 1
 
         if len(versions) == 0:
@@ -189,14 +192,16 @@ def add_projects(args: Namespace) -> int:
             )
 
         project_version = versions[0]
+
         project_id: str = project_version["project_id"]
-        update_project_information(project_id, project_version)
         project_ids.append(project_id)
+
+        update_project_information(project_id, project_version)
 
     def get_dependencies(project_id: str) -> dict[str, int]:
         project_information = project_information_data[project_id]
 
-        project_dependencies: list[Dependency] | None = project_information.get("dependencies")
+        project_dependencies = project_information.get("dependencies")
         if project_dependencies is not None:
             return human_to_resolver(project_dependencies)
 
@@ -204,17 +209,34 @@ def add_projects(args: Namespace) -> int:
             project_record: ProjectRecordData = project_records.read_record(project_id)
             update_project_information(project_id, project_record)
 
-        project_version_id: str | None = project_information.get("version_id")
-        if project_version_id is None:
-            project_versions: list[ProjectVersion] = modrinth.get_project_versions(project_id, loader_name, game_version, include_changelog=False)
-            if len(project_versions) == 0:
-                raise GetDependenciesError(f"Project ID '{project_id}' had no version for Minecraft {game_version}, '{loader_name.capitalize()}'")
-            project_version: ProjectVersion = project_versions[0]
-            update_project_information(project_id, project_version)
+        project_dependencies = project_information.get("dependencies")
+        if project_dependencies is not None:
+            return human_to_resolver(project_dependencies)
 
-        project_dependencies: list[Dependency] | None = project_information.get("dependencies")
+        project_version_id = project_information.get("version_id")
+
+        if project_version_id is None:
+            project_versions = modrinth.get_project_versions(
+                project_id,
+                loader_name,
+                game_version,
+                include_changelog=False,
+            )
+
+            if not project_versions:
+                raise GetDependenciesError(
+                    f"Project ID '{project_id}' had no version "
+                    f"for Minecraft {game_version}, '{loader_name.capitalize()}'"
+                )
+
+            update_project_information(project_id, project_versions[0])
+
+        project_dependencies = project_information.get("dependencies")
+
         if project_dependencies is None:
-            raise GetDependenciesError(f"Can't get dependency information for '{project_id}'")
+            raise GetDependenciesError(
+                f"Can't get dependency information for '{project_id}'"
+            )
 
         return human_to_resolver(project_dependencies)
 
@@ -284,20 +306,23 @@ def add_projects(args: Namespace) -> int:
         return 1
 
     # fetch additional info
-    project_informations: dict[str, ProjectInformation] = {}
     for project in modrinth.get_project_informations(list(all_project_ids)):
-        project_informations[project["project_id"]] = project
+        update_project_information(project["project_id"], project)
 
-    # Display information
     required_projects_count: int = len(required_projects)
     logger.info(
         f"{shared.pluralize(project_label, required_projects_count).capitalize()} that {shared.pluralize('is', required_projects_count)} going to be downloaded:"
     )
     required_project_display: list[str] = []
     for project_id in list(required_projects):
-        required_project_display.append(
-            f"{project_informations[project_id]['project_name']} ({project_id})"
-        )
+        required_project_name: str = ""
+        project_name: str | None = project_information_data[project_id].get("project_name")
+        if project_name is not None:
+            required_project_name = f"{project_name} ({project_id})"
+        else:
+            required_project_name = project_id
+
+        required_project_display.append(required_project_name)
 
     required_project_display.sort()
     print(f"  {', '.join(required_project_display)}\n")
@@ -309,9 +334,14 @@ def add_projects(args: Namespace) -> int:
         )
         optional_project_display: list[str] = []
         for project_id in list(optional_projects):
-            optional_project_display.append(
-                f"{project_informations[project_id]['project_name']} ({project_id})"
-            )
+            optional_project_name: str = ""
+            project_name: str | None = project_information_data[project_id].get("project_name")
+            if project_name is not None:
+                optional_project_name = f"{project_name} ({project_id})"
+            else:
+                optional_project_name = project_id
+
+            optional_project_display.append(optional_project_name)
 
         optional_project_display.sort()
         print(f"  {', '.join(optional_project_display)}\n")
@@ -323,9 +353,14 @@ def add_projects(args: Namespace) -> int:
         )
         incompatible_project_display: list[str] = []
         for project_id in list(incompatible_projects):
-            incompatible_project_display.append(
-                f"{project_informations[project_id]['project_name']} ({project_id})"
-            )
+            incompatible_project_name: str = ""
+            project_name: str | None = project_information_data[project_id].get("project_name")
+            if project_name is not None:
+                incompatible_project_name = f"{project_name} ({project_id})"
+            else:
+                incompatible_project_name = project_id
+
+            incompatible_project_display.append(incompatible_project_name)
 
         incompatible_project_display.sort()
         print(f"  {', '.join(incompatible_project_display)}\n")
