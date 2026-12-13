@@ -1,3 +1,4 @@
+__version__ = "4.10.0"
 from . import (
     fabricmc,
     legacyfabric,
@@ -21,4 +22,3 @@ __all__: list[str] = [
     "quiltmc",
     "server_files",
 ]
-__version__ = "4.10.0"

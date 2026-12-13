@@ -1,9 +1,24 @@
-from ..typings import ProjectVersion
+import json
+import logging
+
+from ... import networking, urls
+from .. import shared
+from ..typings import (
+    FileHashes,
+    FileType,
+    ProjectVersion,
+    RequestedVersionStatus,
+    VersionDependency,
+    VersionFile,
+    VersionStatus,
+    VersionType,
+)
 
 
 class GetProjectVersionsError(Exception):
     pass
 
+logger = logging.getLogger(__name__)
 
 def get_project_versions(
     project_id: str,
@@ -26,23 +41,6 @@ def get_project_versions(
 
     if isinstance(game_versions, str):
         game_versions = [game_versions]
-
-    import json
-    import logging
-
-    from ... import networking, urls
-    from .. import shared
-    from ..typings import (
-        File,
-        FileHashes,
-        FileType,
-        RequestedVersionStatus,
-        VersionDependency,
-        VersionStatus,
-        VersionType,
-    )
-
-    logger = logging.getLogger(__name__)
 
     query_parameters = {"include_changelog": json.dumps(include_changelog)}
 
@@ -70,7 +68,7 @@ def get_project_versions(
 
     project_versions: list[ProjectVersion] = []
     for version in response_json:
-        dependencies: list[VersionDependency] = []
+        version_dependencies: list[VersionDependency] = []
         for dependency in version.get("dependencies", []):
             version_dependency: VersionDependency = {
                 "dependency_type": dependency["dependency_type"]
@@ -85,23 +83,24 @@ def get_project_versions(
             if "file_name" in dependency:
                 version_dependency["file_name"] = dependency["file_name"]
 
-            dependencies.append(version_dependency)
+            version_dependencies.append(version_dependency)
 
-        files: list[File] = []
+        version_files: list[VersionFile] = []
+        primary_version_file: VersionFile | None = None
         for file in version["files"]:
             file_type: FileType = file["file_type"]
             if file_type is not None and file_type not in shared.FILE_TYPE:
                 logger.debug(f"Unknown file type: {file_type}")
 
-            version_file_hashes: FileHashes = {}
-            file_hashes = file["hashes"]
+            hashes = file["hashes"]
+            file_hashes: FileHashes = {}
             if "sha512" in file["hashes"]:
-                version_file_hashes["sha512"] = file_hashes["sha512"]
+                file_hashes["sha512"] = hashes["sha512"]
 
             if "sha1" in file["hashes"]:
-                version_file_hashes["sha1"] = file_hashes["sha1"]
+                file_hashes["sha1"] = hashes["sha1"]
 
-            version_file: File = {
+            version_file: VersionFile = {
                 "file_hashes": file_hashes,
                 "download_url": file["url"],
                 "file_name": file["filename"],
@@ -112,7 +111,10 @@ def get_project_versions(
             if "file_type" in file:
                 version_file["file_type"] = file["file_type"]
 
-            files.append(version_file)
+            if primary_version_file is None or not primary_version_file["is_primary"] and version_file["is_primary"]:
+                primary_version_file = version_file
+
+            version_files.append(version_file)
 
         project_version: ProjectVersion = {
             "version_id": version["id"],
@@ -120,8 +122,9 @@ def get_project_versions(
             "author_id": version["author_id"],
             "published_time": version["date_published"],
             "download_count": version["downloads"],
-            "environment": version["environment"],
-            "files": files,
+            "version_environment": version["environment"],
+            "version_files": version_files,
+            "primary_version_file": primary_version_file
         }
 
         if "name" in version:
@@ -131,10 +134,10 @@ def get_project_versions(
             project_version["version_number"] = version["version_number"]
 
         if "changelog" in version:
-            project_version["changelog"] = version["changelog"]
+            project_version["version_changelog"] = version["changelog"]
 
         if "dependencies" in version:
-            project_version["dependencies"] = dependencies
+            project_version["version_dependencies"] = version_dependencies
 
         if "game_versions" in version:
             project_version["game_versions"] = version["game_versions"]
@@ -174,7 +177,7 @@ def get_project_versions(
             project_version["requested_version_status"] = requested_status_version
 
         if "changelog_url" in version:
-            project_version["changelog_url"] = version["changelog_url"]
+            project_version["version_changelog_url"] = version["changelog_url"]
 
         project_versions.append(project_version)
 
