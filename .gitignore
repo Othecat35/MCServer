@@ -1,8 +1,9 @@
+/.jython_cache
 /.mcserver/
 /.ruff_cache
-__pycache__/
 /dist/
 /mods/
 /Launcher.jar
 /a.iso
-/.jython_cache
+__pycache__/
+__init__$py.class
