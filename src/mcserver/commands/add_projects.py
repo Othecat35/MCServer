@@ -11,10 +11,10 @@ from ..modrinth.typings import (
     Dependency,
     DependencyType,
     Environment,
-    File,
     ProjectInformation,
     ProjectVersion,
     VersionDependency,
+    VersionFile,
 )
 from ..resolver import ProjectData
 
@@ -46,7 +46,7 @@ class ProjectInformationData(TypedDict):
 
     version_id: NotRequired[str | None]
     version_environment: NotRequired[Environment | None]
-    file: NotRequired[File]
+    file: NotRequired[VersionFile]
 
     added_time: NotRequired[str | None]  # probably ISO-8601
     discovered_time: NotRequired[str]  # probably ISO-8601

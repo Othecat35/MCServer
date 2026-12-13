@@ -3,7 +3,7 @@ from typing import TypedDict
 
 from .. import paths
 from ..shared import update_file
-from .typings import Dependency, DependencyType, Environment, File
+from .typings import Dependency, DependencyType, Environment, VersionFile
 
 current_format_version = 1
 
@@ -20,7 +20,7 @@ class ProjectRecordPayload(TypedDict):
     # Version
     version_id: str | None
     version_environment: Environment | None
-    file: File | None
+    file: VersionFile | None
 
     # Metadata
     added_time: str | None  # probably ISO-8601
