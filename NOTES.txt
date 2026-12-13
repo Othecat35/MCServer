@@ -435,3 +435,6 @@ reminder for later:
 - add some of init's options to start, like search. serve as override
 
 --output=json :skull:
+
+yes I know that I'm technically breaking semver's rule. Which is making breaking changes/not
+backward compatible changes should increase MAJOR, but eh I have other thing to do.
