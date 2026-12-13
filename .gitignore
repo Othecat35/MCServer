@@ -6,4 +6,5 @@
 /Launcher.jar
 /a.iso
 __pycache__/
-__init__$py.class
+*.py[cod]
+*$py.class
