@@ -5,7 +5,7 @@ from .. import paths
 from ..shared import update_file
 from .typings import Dependency, DependencyType, Environment, VersionFile
 
-current_format_version = 1
+current_format_version = 2
 
 
 class ProjectRecordFormatVersionError(Exception):
@@ -20,7 +20,7 @@ class ProjectRecordPayload(TypedDict):
     # Version
     version_id: str | None
     version_environment: Environment | None
-    file: VersionFile | None
+    primary_version_file: VersionFile | None
 
     # Metadata
     added_time: str | None  # probably ISO-8601
