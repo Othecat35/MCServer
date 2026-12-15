@@ -18,7 +18,9 @@ from ..typings import (
 class GetProjectVersionsError(Exception):
     pass
 
+
 logger = logging.getLogger(__name__)
+
 
 def get_project_versions(
     project_id: str,
@@ -111,7 +113,11 @@ def get_project_versions(
             if "file_type" in file:
                 version_file["file_type"] = file["file_type"]
 
-            if primary_version_file is None or not primary_version_file["is_primary"] and version_file["is_primary"]:
+            if (
+                primary_version_file is None
+                or not primary_version_file["is_primary"]
+                and version_file["is_primary"]
+            ):
                 primary_version_file = version_file
 
             version_files.append(version_file)
@@ -124,7 +130,7 @@ def get_project_versions(
             "download_count": version["downloads"],
             "version_environment": version["environment"],
             "version_files": version_files,
-            "primary_version_file": primary_version_file
+            "primary_version_file": primary_version_file,
         }
 
         if "name" in version:

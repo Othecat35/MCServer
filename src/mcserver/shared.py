@@ -54,13 +54,10 @@ default_configs = {
                 "min": 512,
                 "max": 2_048,
             },
-            "java_path": "", # Automatically resolved by init command
+            "java_path": "",  # Automatically resolved by init command
             "jarfile": "Server.jar",
             "is_nogui": True,
-            "command_args": {
-                "java": [],
-                "jarfile": []
-            }
+            "command_args": {"java": [], "jarfile": []},
         },
     },
     "modrinth": {

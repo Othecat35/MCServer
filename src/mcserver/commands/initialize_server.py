@@ -163,8 +163,8 @@ def initialize_server(args: Namespace) -> int:
                     "ram": {"min": min_ram, "max": max_ram},
                     "command_args": {
                         "java": parsed_java_args,
-                        "jarfile": parsed_server_args
-                    }
+                        "jarfile": parsed_server_args,
+                    },
                 }
 
             case "modrinth":

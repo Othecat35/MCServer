@@ -12,7 +12,6 @@ from ..modrinth.typings import (
     DependencyType,
     Environment,
     ProjectInformation,
-    ProjectVersion,
     VersionDependency,
     VersionFile,
 )
@@ -39,6 +38,7 @@ class GetDependenciesError(Exception):
 class ResolverTranslationError(Exception):
     pass
 
+
 # Common dominator of project record, project version, and project information.
 class ProjectInformationData(TypedDict):
     # Information
@@ -61,9 +61,14 @@ class ProjectInformationData(TypedDict):
     dependencies: NotRequired[list[Dependency]]
     dependents: NotRequired[list[Dependency]]
 
+
 project_information_data: dict[str, ProjectInformationData] = {}
+
+
 def update_project_information(project_id: str, project_data: Any) -> None:
-    project_information: ProjectInformationData = project_information_data.setdefault(project_id, {})
+    project_information: ProjectInformationData = project_information_data.setdefault(
+        project_id, {}
+    )
 
     if "project_name" in project_data and "project_name" not in project_information:
         project_information["project_name"] = project_data["project_name"]
@@ -74,16 +79,27 @@ def update_project_information(project_id: str, project_data: Any) -> None:
     if "version_id" in project_data and "version_id" not in project_information:
         project_information["version_id"] = project_data["version_id"]
 
-    if "version_environment" in project_data and "version_environment" not in project_information:
+    if (
+        "version_environment" in project_data
+        and "version_environment" not in project_information
+    ):
         project_information["version_environment"] = project_data["version_environment"]
 
-    if "primary_version_file" in project_data and "primary_version_file" not in project_information:
-        project_information["primary_version_file"] = project_data["primary_version_file"]
+    if (
+        "primary_version_file" in project_data
+        and "primary_version_file" not in project_information
+    ):
+        project_information["primary_version_file"] = project_data[
+            "primary_version_file"
+        ]
 
     if "added_time" in project_data and "added_time" not in project_information:
         project_information["added_time"] = project_data["added_time"]
 
-    if "discovered_time" in project_data and "discovered_time" not in project_information:
+    if (
+        "discovered_time" in project_data
+        and "discovered_time" not in project_information
+    ):
         project_information["discovered_time"] = project_data["discovered_time"]
 
     if "updated_time" in project_data and "updated_time" not in project_information:
@@ -316,7 +332,9 @@ def add_projects(args: Namespace) -> int:
     required_project_display: list[str] = []
     for project_id in list(required_projects):
         required_project_name: str = ""
-        project_name: str | None = project_information_data[project_id].get("project_name")
+        project_name: str | None = project_information_data[project_id].get(
+            "project_name"
+        )
         if project_name is not None:
             required_project_name = f"{project_name} ({project_id})"
         else:
@@ -335,7 +353,9 @@ def add_projects(args: Namespace) -> int:
         optional_project_display: list[str] = []
         for project_id in list(optional_projects):
             optional_project_name: str = ""
-            project_name: str | None = project_information_data[project_id].get("project_name")
+            project_name: str | None = project_information_data[project_id].get(
+                "project_name"
+            )
             if project_name is not None:
                 optional_project_name = f"{project_name} ({project_id})"
             else:
@@ -354,7 +374,9 @@ def add_projects(args: Namespace) -> int:
         incompatible_project_display: list[str] = []
         for project_id in list(incompatible_projects):
             incompatible_project_name: str = ""
-            project_name: str | None = project_information_data[project_id].get("project_name")
+            project_name: str | None = project_information_data[project_id].get(
+                "project_name"
+            )
             if project_name is not None:
                 incompatible_project_name = f"{project_name} ({project_id})"
             else:

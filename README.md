@@ -90,3 +90,4 @@ mcserver --directory=server stop
 
 ## Note
 This is a **Personal Project** by Othecat35, so don't expect much from me :>
+This project is not related to the **Cuberite** project, just to clear things up.

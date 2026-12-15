@@ -41,7 +41,7 @@ def start_server(args: Namespace) -> int:
     )
 
     memory_config = launcher_config["ram"]
-    
+
     java_path_config: str | None = launcher_config.get("java_path")
     if java_path_config is not None:
         java_path: Path = Path(launcher_config["java_path"])
@@ -50,12 +50,15 @@ def start_server(args: Namespace) -> int:
             return 1
     else:
         import shutil
+
         java_path_which: str | None = shutil.which("java")
         if java_path_which is None:
             logger.error("'java' not found, is Java installed?")
             return 1
 
-        logger.debug(f"Configuration file for 'launcher' does not have 'java_path', using {java_path_which}")
+        logger.debug(
+            f"Configuration file for 'launcher' does not have 'java_path', using {java_path_which}"
+        )
         java_path: Path = Path(java_path_which)
 
     # Check stuff
@@ -65,7 +68,9 @@ def start_server(args: Namespace) -> int:
 
     jarfile = paths.working_dir / Path(launcher_config["jarfile"]).name
 
-    command_args_config: dict[str, list[str]] | None = launcher_config.get("command_args")
+    command_args_config: dict[str, list[str]] | None = launcher_config.get(
+        "command_args"
+    )
 
     if command_args_config is not None:
         java_args: list[str] = command_args_config["java"]
@@ -179,17 +184,17 @@ def start_server(args: Namespace) -> int:
                 return 1
 
     # Run the server
-    java_command_argv: list[str] = [
-        str(java_path)
-    ]
+    java_command_argv: list[str] = [str(java_path)]
 
     java_command_argv.extend(java_args)
-    java_command_argv.extend([
-        f"-Xmx{memory_config['max']}M",
-        f"-Xms{memory_config['min']}M",
-        "-jar",
-        str(jarfile),
-    ])
+    java_command_argv.extend(
+        [
+            f"-Xmx{memory_config['max']}M",
+            f"-Xms{memory_config['min']}M",
+            "-jar",
+            str(jarfile),
+        ]
+    )
 
     if launcher_config["is_nogui"]:
         java_command_argv.append("nogui")
