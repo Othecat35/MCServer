@@ -438,3 +438,5 @@ reminder for later:
 
 yes I know that I'm technically breaking semver's rule. Which is making breaking changes/not
 backward compatible changes should increase MAJOR, but eh I have other thing to do.
+
+zipapp match so we can have *.pyc
