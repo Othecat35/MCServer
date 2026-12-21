@@ -49,10 +49,18 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "There's no easter egg here.",
         "... init && mcserver start",
         "This MCServer does not have Super Cow Powers.",
+        "Othecat35 was killed by even more magic",
+        "Othecat35 died because not just the floor is lava",
+        "{username} died because not just the floor is lava",
+        "Othecat35 was killed by [Intentional Game Design]",
+        "{username} was killed by [Intentional Game Design]",
+        "Othecat35 was obliterated by a sonically-charged shriek",
+        "Othecat35 didn't want to live in the same world as {username}",
+        "{username} was turned into gold",
     ]
 
     message: str = random.choice(messages)
-    new_message: str = message.replace("{username}", getpass.getuser())
+    new_message: str = message.format(username=getpass.getuser())
 
     print(new_message)
     sys.exit(127)
