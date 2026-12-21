@@ -212,13 +212,7 @@ thx chatgpt but I can't prove it yet
 - Avoid making myself suffer in this project, potentially abandoning this cool project
 - I hate CurseForge personally.
 
-
-
 - And yet I still have no friend (to talk about my weird hobby of computer, including this)
-
-- Oh hi Finjer! idk if you are reading this, cool. so uh... idk I added stuff I guess, or remove stuff.
-
-
 
 - Add command such as 'whitelist add/remove/list', 'ban/unban/ban-list', and probably 'op/deop <player> <level>'
 
@@ -440,3 +434,7 @@ yes I know that I'm technically breaking semver's rule. Which is making breaking
 backward compatible changes should increase MAJOR, but eh I have other thing to do.
 
 zipapp match so we can have *.pyc
+
+
+from now on, I don't really care abiut versioning. And now I know why data migration
+is actually hard. 
