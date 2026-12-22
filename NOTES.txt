@@ -438,3 +438,5 @@ zipapp match so we can have *.pyc
 
 from now on, I don't really care abiut versioning. And now I know why data migration
 is actually hard. 
+
+PYTHONPATH=src python -m mcserver.resolver
