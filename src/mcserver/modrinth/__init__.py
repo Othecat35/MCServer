@@ -1,5 +1,5 @@
 from .apis import (
-    GetProjectInformationsError,
+    GetProjectInformationError,
     GetProjectVersionsError,
     get_project_information,
     get_project_versions,
@@ -44,7 +44,7 @@ __all__: list[str] = [
     "FileHashes",
     "FileType",
     "GalleryImage",
-    "GetProjectInformationsError",
+    "GetProjectInformationError",
     "GetProjectVersionsError",
     "ModeratorMessage",
     "MonetizationStatus",

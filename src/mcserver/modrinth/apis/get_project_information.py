@@ -6,7 +6,7 @@ from ..typings import ProjectInformation
 logger = logging.getLogger(__name__)
 
 
-class GetProjectInformationsError(Exception):
+class GetProjectInformationError(Exception):
     pass
 
 
@@ -45,10 +45,10 @@ def get_project_information(project_ids: list[str] | str) -> list[ProjectInforma
     response_json = response["json"]
 
     if response_json is None:
-        raise GetProjectInformationsError("Response is not a JSON")
+        raise GetProjectInformationError("Response is not a JSON")
 
     if not isinstance(response_json, list):
-        raise GetProjectInformationsError("Response JSON is not an array")
+        raise GetProjectInformationError("Response JSON is not an array")
 
     project_informations: list[ProjectInformation] = []
     for information in response_json:

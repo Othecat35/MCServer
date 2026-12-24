@@ -13,7 +13,7 @@ def show_projects(args: Namespace) -> int:
     projects: list[str] = args.projects
 
     logger.info(f"Getting {pluralize('project', len(projects))} informations...")
-    project_informations = modrinth_api.get_project_informations(projects)
+    project_informations = modrinth_api.get_project_information(projects)
 
     logger.info(
         f"Showing {len(project_informations)} out of {len(projects)} {pluralize('project', len(project_informations))}."

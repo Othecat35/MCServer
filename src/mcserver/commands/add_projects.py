@@ -322,7 +322,7 @@ def add_projects(args: Namespace) -> int:
         return 1
 
     # fetch additional info
-    for project in modrinth.get_project_informations(list(all_project_ids)):
+    for project in modrinth.get_project_information(list(all_project_ids)):
         update_project_information(project["project_id"], project)
 
     required_projects_count: int = len(required_projects)
