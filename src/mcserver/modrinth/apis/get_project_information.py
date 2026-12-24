@@ -10,7 +10,7 @@ class GetProjectInformationsError(Exception):
     pass
 
 
-def get_project_informations(project_ids: list[str] | str) -> list[ProjectInformation]:
+def get_project_information(project_ids: list[str] | str) -> list[ProjectInformation]:
     """Get information about Modrinth projects
 
     Args:

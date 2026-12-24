@@ -1,7 +1,7 @@
 from .apis import (
     GetProjectInformationsError,
     GetProjectVersionsError,
-    get_project_informations,
+    get_project_information,
     get_project_versions,
     search_projects,
 )
@@ -61,7 +61,7 @@ __all__: list[str] = [
     "VersionFile",
     "VersionStatus",
     "VersionType",
-    "get_project_informations",
+    "get_project_information",
     "get_project_versions",
     "search_projects",
 ]
