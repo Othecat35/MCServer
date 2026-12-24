@@ -6,6 +6,10 @@ Disclaimer: You won't find coherent sentences here, nor coherent structures.
 
             That's my warning before you read the rest of this file.
 
+If you want to use MCServer just for the client interface
+(why), remember to change the networking's user-agent.
+
+
 A file where I dumped ideas for this project.
 
 CLI Commands:
