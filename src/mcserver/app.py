@@ -31,17 +31,17 @@ def main():
 
     debug_mode: bool = os.getenv("MCSERVER_DEBUG") == "1"
     log_handler: ClearLineHandler = ClearLineHandler(sys.stdout)
-    log_handler.setFormatter(logging.Formatter("[%(levelname)s]: %(message)s"))
     if debug_mode:
+        log_handler.setFormatter(logging.Formatter("[%(levelname)s] [%(module)s]: %(message)s"))
         logging.basicConfig(
             level=logging.DEBUG,
-            format="[%(levelname)s] [%(module)s]: %(message)s",
+            format="",
             handlers=[log_handler],
         )
     else:
+        log_handler.setFormatter(logging.Formatter("[%(levelname)s]: %(message)s"))
         logging.basicConfig(
             level=logging.INFO,
-            format="[%(levelname)s]: %(message)s",
             handlers=[log_handler],
         )
 
