@@ -444,3 +444,11 @@ from now on, I don't really care abiut versioning. And now I know why data migra
 is actually hard. 
 
 PYTHONPATH=src python -m mcserver.resolver
+
+
+How do I run the unittest?
+First, install MCServer (this repo) as editable module:
+pip install -e .
+
+Then, run the tests:
+python -m unittest -v tests/*.py
