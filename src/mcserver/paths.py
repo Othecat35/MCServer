@@ -37,8 +37,8 @@ mods_dir: Path = working_dir / "mods"
 plugins_dir: Path = working_dir / "plugins"
 
 # server
-banned_ips_file = working_dir / "banned_ips.json"
-banned_players_file = working_dir / "banned_players.json"
+banned_ips_file = working_dir / "banned-ips.json"
+banned_players_file = working_dir / "banned-players.json"
 
 ops_file = working_dir / "ops.json"
 server_properties_file = working_dir / "server.properties"
@@ -72,8 +72,8 @@ def update_working_dir(path: Path = current_dir) -> None:
     mods_dir = working_dir / "mods"
     plugins_dir = working_dir / "plugins"
 
-    banned_ips_file = working_dir / "banned_ips.json"
-    banned_players_file = working_dir / "banned_players.json"
+    banned_ips_file = working_dir / "banned-ips.json"
+    banned_players_file = working_dir / "banned-players.json"
 
     ops_file = working_dir / "ops.json"
     server_properties_file = working_dir / "server.properties"
