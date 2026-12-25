@@ -5,11 +5,13 @@ from typing import TypedDict
 
 logger = logging.getLogger(__name__)
 
+
 class ProjectData(TypedDict):
     is_manual: bool
     highest_type: int | None
     dependencies: dict[str, int]
     dependents: dict[str, int]
+
 
 def resolve_dependencies(
     project_ids: list[str] | str,
