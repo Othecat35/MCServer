@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal, NotRequired, TypedDict
 
 # MCServer
-from . import paths
+from . import paths, shared
 
 logger: logging.Logger = logging.getLogger(__name__)
 
@@ -55,7 +55,7 @@ def set_state(action: MCServerActions) -> None:
     }
 
     state_data: str = json.dumps(current_state, indent=2)
-    paths.state_file.write_text(state_data)
+    shared.update_file(paths.state_file, state_data.encode())
 
 
 def get_state() -> CurrentState:
@@ -66,7 +66,15 @@ def get_state() -> CurrentState:
         return current_state
 
     state_data: str = paths.state_file.read_text()
-    file_state: State = json.loads(state_data)  # I ran out of naming
+    if len(state_data) == 0:
+        logger.debug("What is this? empty state file? how?")
+        return current_state
+
+    try:
+        file_state: State = json.loads(state_data)  # I ran out of naming
+    except json.JSONDecodeError:
+        logger.debug("Cannot parse state data, did you modify it by hand? don't.")
+        return current_state
 
     if "action" in file_state:
         current_state["action"] = file_state["action"]
