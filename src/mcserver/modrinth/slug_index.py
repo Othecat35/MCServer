@@ -1,5 +1,6 @@
 # Modules
 # Standard
+import copy
 import json
 import logging
 from datetime import UTC, datetime, timedelta
@@ -21,28 +22,35 @@ class SlugIndexData(TypedDict):
     format_version: int
     data: dict[str, SlugIndex]
 
+# man idk what to name them, felt like java programmer naming things down to their molecules
+def slug_index_data_migrator(old_slug_index_data: dict[str, dict[str, Any]]) -> dict[str, SlugIndex]:
+    new_slug_index_data: dict[str, Any] = copy.deepcopy(old_slug_index_data)
+    format_changes: list[dict] = [
+        {
+            "renamed": {
+                "last_updated": "updated_time"
+            }
+        }
+    ]
 
-def format_migrator(data: Any) -> Any:
-    print(data)
-    format_changes = [{"renamed": {"last_updated": "updated_time"}}]
+    for format_change in format_changes:
+        # Renames
+        for key, value in new_slug_index_data.items():
+            renamed: dict[str, str] = format_change["renamed"]
+            for renamed_from, renamed_to in renamed.items():
+                if renamed_from not in key:
+                    continue
 
-    logger.debug("Testing this very dangerous experimental feature")
-    new_data = {}
-    for key, value in data.items():
-        renamed = format_changes[0]["renamed"]
-        for renamed_from, renamed_to in renamed.items():
-            if renamed_from not in value:
-                logger.debug(f"there's no key named {renamed_from}")
-                continue
+                logger.debug(
+                    f"Renamed key from '{renamed_from}' to '{renamed_to}' for {key}"
+                )
+                new_slug_index_data[key] = {
+                    renamed_to: value.pop(renamed_from)
+                }
 
-            logger.debug(
-                f"Renamed key from '{renamed_from}' to '{renamed_to}' for {key}"
-            )
-            new_data[key] = {renamed_to: value.pop(renamed_from)}
+            new_slug_index_data[key].update(value)
 
-        new_data[key].update(value)
-
-    return new_data
+    return new_slug_index_data
 
 
 # Variables
@@ -82,7 +90,7 @@ def _load_slug_index() -> None:
             return
 
         if format_version < current_format_version:
-            slug_index = format_migrator(slug_index_data["data"])
+            slug_index = slug_index_data_migrator(slug_index_data["data"])
         else:
             slug_index = slug_index_data["data"]
 
