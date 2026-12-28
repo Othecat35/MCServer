@@ -122,7 +122,8 @@ Lol the data-driven backup >:(
 be a good API citizen and implement ratelimit check >:)
 auto download sometimes, when there's no optional or incompatible mods, or the size is "reasonable": what are you talking about?
 haha, the scope will grow even more when you implement that rdepends >:)
-oh hell nah, I already implemented that rdepends? how so quick? I have AI as helper, if you know rubberducking, that is exactly what I'm doing! not vibecoding I swear.
+oh hell nah, I already implemented that rdepends? how so quick?
+I have AI as helper, if you know rubberducking, that is exactly what I'm doing! not vibecoding.
 #Before that, fix my data migration logic first to make every single entry uses id as the key and don't leave any slug left! done, lol
 After that, also implement a conflict check pls, like if you request this mod and that mod, and they met as "incompatible", whatever. you are kinda responsible for that, not really but nice to have, and make yourself comoareable to Prism >:). by "you" I mean myself. there, pls update your mcserver
 #And then? hahaha, the hole of the rabbithole for dependency resolution didn't end there, you have to index them. why? because I said so. nah jk, because we should know that we already have Fabric API installed so we don't redownload it again. wdym?
@@ -420,7 +421,7 @@ ah yes, for add_project. what if we have a "data structure" that we populate wit
 for add_project, to satisfy someone, just wrap the path in Path().name and then project_directory / project_file_name
 it, yea idk that's much better
 
-about backup even though I won't implement it right away:
+about backup even though I won't impflement it right away:
 - You can get a reminder to backup when you going to start the server
 - the reminder is either a prompt to backup first or just a message getting printed
 - The reminder happens after the time where the last backup is older than what is set on the config
@@ -452,3 +453,7 @@ pip install -e .
 
 Then, run the tests:
 python -m unittest -v tests/*.py
+
+
+Who said anything about me using AI to write the code?
+I learn alot from this project alone :>
