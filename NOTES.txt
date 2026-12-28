@@ -457,3 +457,6 @@ python -m unittest -v tests/*.py
 
 Who said anything about me using AI to write the code?
 I learn alot from this project alone :>
+
+wait, format migrator aren't that hard if I make specialized migrator
+instead of forcing myself to make a generic one. That's a nice though I think.
