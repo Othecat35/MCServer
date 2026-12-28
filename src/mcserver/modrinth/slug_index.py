@@ -23,8 +23,8 @@ class SlugIndexData(TypedDict):
     data: dict[str, SlugIndex]
 
 # man idk what to name them, felt like java programmer naming things down to their molecules
-def slug_index_data_migrator(old_slug_index_data: dict[str, dict[str, Any]]) -> dict[str, SlugIndex]:
-    new_slug_index_data: dict[str, Any] = copy.deepcopy(old_slug_index_data)
+def slug_index_data_migrator(old_slug_index_data: dict[str, dict[str, Any]]) -> dict[str, dict[str, SlugIndex]]:
+    new_slug_index_data: dict[str, dict[str, Any]] = copy.deepcopy(old_slug_index_data)
     format_changes: list[dict] = [
         {
             "renamed": {
@@ -35,20 +35,22 @@ def slug_index_data_migrator(old_slug_index_data: dict[str, dict[str, Any]]) -> 
 
     for format_change in format_changes:
         # Renames
-        for key, value in new_slug_index_data.items():
-            renamed: dict[str, str] = format_change["renamed"]
-            for renamed_from, renamed_to in renamed.items():
-                if renamed_from not in key:
-                    continue
+        for project_slug, slug_index_data in new_slug_index_data.items():
+            new_slug_data: dict[str, Any] = {}
+            for key, value in slug_index_data.items():
+                renamed: dict[str, str] = format_change["renamed"]
+                for renamed_from, renamed_to in renamed.items():
+                    if renamed_from not in key:
+                        continue
 
-                logger.debug(
-                    f"Renamed key from '{renamed_from}' to '{renamed_to}' for {key}"
-                )
-                new_slug_index_data[key] = {
-                    renamed_to: value.pop(renamed_from)
-                }
+                    logger.debug(
+                        f"Renamed key from '{renamed_from}' to '{renamed_to}' for {key}"
+                    )
+                    new_slug_data[key] = {
+                        renamed_to: value[renamed_from]
+                    }
 
-            new_slug_index_data[key].update(value)
+            new_slug_index_data[project_slug] = new_slug_data
 
     return new_slug_index_data
 
