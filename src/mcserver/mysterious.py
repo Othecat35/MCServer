@@ -20,6 +20,7 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "It worked on my machine.",
         "Have you mooed today?",
         "Why did the chicken cross the road?",
+        "To get to the other side.",
         "What's the meaning of life?",
         "/warp this_is_a_very_long_phrase_that_hopefully_is_not_in_any_dictionary",
         "418 I'm a teapot",
