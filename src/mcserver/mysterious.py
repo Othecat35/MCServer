@@ -63,6 +63,12 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "Othecat35 was obliterated by a sonically-charged shriek",
         "Othecat35 didn't want to live in the same world as {username}",
         "{username} was turned into gold",
+        "With great power comes great responsibility.",
+        "We trust you have received the usual lecture from the local System\n"
+        "Administrator. It usually boils down to these three things:\n\n"
+        "    #1) Respect the privacy of others.\n"
+        "    #2) Think before you type.\n"
+        "    #3) With great power comes great responsibility."
     ]
 
     message: str = random.choice(messages)  # noqa: S311
