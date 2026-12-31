@@ -43,9 +43,15 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "You're communicating like it was in 1960s",
         "Somewhere, a duck is judging your code.",
         "No features were harmed while I'm refactoring.",
-        "Hi Othecat35! You've successfully authenticated, but Modrinth does not provide shell access.",
-        "Hi {username}! You've successfully authenticated, but Modrinth does not provide shell access.",
-        "{username} is not in the sudoers file. This incident has been reported to the administrator.",
+        "Hi Othecat35! You've successfully authenticated, but Modrinth does not "
+        "provide shell access.",
+
+        "Hi {username}! You've successfully authenticated, but Modrinth does not "
+        "provide shell access.",
+
+        "{username} is not in the sudoers file. This incident has been reported to the "
+        "administrator.",
+
         "There's no easter egg here.",
         "... init && mcserver start",
         "This MCServer does not have Super Cow Powers.",
@@ -59,7 +65,7 @@ def nothing_to_see_here_move_along() -> NoReturn:
         "{username} was turned into gold",
     ]
 
-    message: str = random.choice(messages)
+    message: str = random.choice(messages)  # noqa: S311
     new_message: str = message.format(username=getpass.getuser())
 
     print(new_message)

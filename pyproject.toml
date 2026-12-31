@@ -40,3 +40,6 @@ packages = ["src/mcserver"]
 
 [tool.hatch.version]
 path = "src/mcserver/__init__.py"
+
+[tool.ruff.lint]
+select = ["E", "F", "S"]
